@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main id="main" className="wrap py-20"><div className="panel max-w-2xl p-8"><p className="eyebrow">Page not found</p><h1 className="section-title mt-3">Let's get you back on track.</h1><p className="lead mt-4">This link may have moved during a portfolio update.</p><div className="mt-6 flex flex-wrap gap-3"><Link href="/" className="button primary">Home</Link><Link href="/projects" className="button">Projects</Link></div></div></main>}

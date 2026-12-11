@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Leica Biosystems Hardware Engineering | Alex Pacheco Santiago" };
 import Image from "next/image";
 import Link from "next/link";
 
@@ -30,7 +32,7 @@ type WorkTrack = {
 const metrics: Metric[] = [
   { label: "CS2 BOM match", value: "15/60 → 57/60" },
   { label: "CS2 CAD issues fixed", value: "~100" },
-  { label: "Manufacturing procedures", value: "15+" },
+  { label: "Hardware builds / teardowns", value: "15+" },
 ];
 
 const roleMeta: Metric[] = [
@@ -106,13 +108,13 @@ const storyBlocks: StoryBlock[] = [
 const workTracks: WorkTrack[] = [
   {
     label: "Manufacturing support",
-    stat: "15+ procedures",
+    stat: "15+ builds / teardowns",
     text: "Built and checked GT 450 hardware from controlled procedures.",
     icon: "tool",
   },
   {
     label: "Verification + testing",
-    stat: "5 verification tasks",
+    stat: "5 V&V procedures",
     text: "Verified behavior, XY travel, and screen-wipe durability.",
     icon: "checklist",
   },

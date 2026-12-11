@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Robotics & Aerospace | Alex Pacheco Santiago" };
 import Image from "next/image";
 import Link from "next/link";
 
@@ -63,7 +65,7 @@ const projects: ProjectCard[] = [
       },
       {
         label: "Result",
-        text: "1:1 drive and about 40% faster service.",
+        text: "1:1 drive and about 40% less service time.",
       },
     ],
     evidence: [
@@ -274,7 +276,7 @@ function MediaFrame({
             muted
             playsInline
             preload="none"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]"
+            className="h-full w-full object-contain bg-slate-950"
           />
         ) : (
           <Image

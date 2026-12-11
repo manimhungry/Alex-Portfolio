@@ -137,11 +137,11 @@ const sections: Section[] = [
     id: "scale",
     eyebrow: "06 / Scale-Up",
     title: "Scale-up had to fit the robot envelope",
-    text: "The larger concept exceeded usable travel, so I reduced the tray to fit the setup.",
+    text: "The earlier larger concept exceeded usable travel, so I reduced that tray to fit the setup.",
     points: [
       "261-slot concept exceeded travel",
       "Robot reached the lab wall",
-      "Final tray fit the setup",
+      "Earlier revised tray fit the setup",
     ],
     metrics: [{ label: "Earlier tray revision", value: "178 slots" }],
   },
@@ -229,7 +229,7 @@ function MediaFrame({
             muted
             playsInline
             preload="none"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+            className="h-full w-full object-contain bg-slate-950"
           />
         ) : (
           <Image
@@ -240,25 +240,14 @@ function MediaFrame({
             sizes="(max-width: 1024px) 100vw, 50vw"
             className={`transition duration-500 group-hover:scale-[1.02] ${
               item.contain
-                ? item.caption
-                  ? "object-contain p-5 pb-16 md:p-6 md:pb-20"
-                  : "object-contain p-6"
+                ? "object-contain p-4"
                 : "object-cover"
             }`}
           />
         )}
 
-        {item.caption && (
-          <>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 px-6 pb-5 pt-20">
-              <p className="text-base font-medium text-white md:text-lg">
-                {item.caption}
-              </p>
-            </div>
-          </>
-        )}
       </div>
+      {item.caption && <p className="border-t border-slate-200 bg-white px-4 py-3 text-sm font-medium leading-6 text-slate-700">{item.caption}</p>}
     </div>
   );
 }
@@ -286,9 +275,9 @@ function VisualShell({
 }
 
 function CalibrationPlot() {
-  const width = 580;
-  const height = 250;
-  const plot = { left: 58, top: 24, width: 460, height: 155 };
+  const width = 600;
+  const height = 290;
+  const plot = { left: 70, top: 30, width: 455, height: 175 };
   const xDomain = [20, 56];
   const yDomain = [2, 5.6];
   const xTicks = [24, 30, 36, 42, 48, 54];
@@ -315,7 +304,7 @@ function CalibrationPlot() {
         aria-label="Interpolation plot estimating 51.4 kilopascals for a 5 microliter dispense target"
         className="h-auto w-full"
       >
-        <rect width={width} height={height} rx="18" fill="#111827" />
+        <rect width={width} height={height} rx="18" fill="#ffffff" />
 
         {xTicks.map((tick) => (
           <g key={tick}>
@@ -324,7 +313,7 @@ function CalibrationPlot() {
               x2={x(tick)}
               y1={plot.top}
               y2={plot.top + plot.height}
-              stroke="#334155"
+              stroke="#cbd5e1"
               strokeWidth="1"
               opacity="0.65"
             />
@@ -332,7 +321,7 @@ function CalibrationPlot() {
               x={x(tick)}
               y={plot.top + plot.height + 28}
               textAnchor="middle"
-              fill="#a8b0bf"
+              fill="#475569"
               fontSize="12"
               fontWeight="600"
             >
@@ -348,7 +337,7 @@ function CalibrationPlot() {
               x2={plot.left + plot.width}
               y1={y(tick)}
               y2={y(tick)}
-              stroke="#334155"
+              stroke="#cbd5e1"
               strokeWidth="1"
               strokeDasharray={tick === 5 ? "10 10" : "6 12"}
               opacity={tick === 5 ? "0.95" : "0.65"}
@@ -357,7 +346,7 @@ function CalibrationPlot() {
               x={plot.left - 22}
               y={y(tick) + 6}
               textAnchor="end"
-              fill="#a8b0bf"
+              fill="#475569"
               fontSize="12"
               fontWeight="600"
             >
@@ -387,7 +376,7 @@ function CalibrationPlot() {
           x2={x(target.pressure)}
           y1={y(target.volume)}
           y2={y(target.volume)}
-          stroke="#fbbf24"
+          stroke="#b45309"
           strokeWidth="2.5"
           strokeDasharray="7 7"
         />
@@ -396,11 +385,11 @@ function CalibrationPlot() {
           x2={x(target.pressure)}
           y1={y(target.volume)}
           y2={plot.top + plot.height}
-          stroke="#fbbf24"
+          stroke="#b45309"
           strokeWidth="2.5"
           strokeDasharray="7 7"
         />
-        <polyline points={linePoints} fill="none" stroke="#4f80bd" strokeWidth="3" />
+        <polyline points={linePoints} fill="none" stroke="#1553a5" strokeWidth="3" />
 
         {data.map((point) => (
           <g key={point.label}>
@@ -408,14 +397,15 @@ function CalibrationPlot() {
               cx={x(point.pressure)}
               cy={y(point.volume)}
               r="6"
-              fill="#60a5fa"
+              fill="#2563eb"
               stroke="white"
               strokeWidth="3"
             />
             <text
-              x={x(point.pressure) + 12}
+              x={x(point.pressure) + (point.pressure===54 ? -10 : 12)}
               y={y(point.volume) - 12}
-              fill="#e5e7eb"
+              textAnchor={point.pressure===54 ? "end" : "start"}
+              fill="#142236"
               fontSize="12"
               fontWeight="700"
             >
@@ -428,20 +418,24 @@ function CalibrationPlot() {
           cx={x(target.pressure)}
           cy={y(target.volume)}
           r="7"
-          fill="#fbbf24"
+          fill="#b45309"
           stroke="white"
           strokeWidth="3"
         />
         <text
-          x={x(target.pressure) + 15}
-          y={y(target.volume) - 14}
-          fill="#e5e7eb"
+          x={x(target.pressure) - 14}
+          y={y(target.volume) + 28}
+          textAnchor="end"
+          fill="#142236"
           fontSize="12"
           fontWeight="800"
         >
           {target.label}
         </text>
+        <text x={plot.left+plot.width/2} y={height-15} textAnchor="middle" fill="#334155" fontSize="13" fontWeight="600">Pressure (kPa)</text>
+        <text x="15" y={plot.top+plot.height/2} transform={`rotate(-90 15 ${plot.top+plot.height/2})`} textAnchor="middle" fill="#334155" fontSize="13" fontWeight="600">Volume (µL)</text>
       </svg>
+      <p className="px-3 pb-2 text-xs text-slate-600">Water calibration: measured mass converted to approximate volume assuming water density near 1 mg/µL. Target pressure is interpolated, not an independent measurement.</p>
     </div>
   );
 }
@@ -606,7 +600,7 @@ function SectionVisual({ id }: { id: string }) {
 
   if (id === "scale") {
     return (
-      <VisualShell eyebrow="Scale-up" title="Validation scaled to a larger tray">
+      <VisualShell eyebrow="Scale-up" title="Fixture design scaled to a larger tray">
         <div className="grid gap-4 md:grid-cols-[1fr_0.8fr]">
           <MediaFrame
             className="h-[440px] md:h-[560px]"

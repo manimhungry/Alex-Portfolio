@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Engineering Experience | Alex Pacheco Santiago" };
 import Link from "next/link";
 const roles=[
 {id:"thomson",company:"Thomson Life Sciences",role:"Mechanical Engineering Intern",date:"Jul 2026 – Present",location:"Oceanside, CA",bullets:["Developed closure redesigns for seven flask sizes; 100 valid cavity pairings passed inverted leak testing without gaskets.","Rebalanced selected lines from 3 to 2 operators and secured pilot approval for a separate process projected to increase release capacity from 800 to 1,680 vials/hour.","Built a costing model for 56 products across four families using BOMs, cycle times, labor and overhead."],metric:"$216K",label:"Modeled annual savings potential"},

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Engineering Projects | Alex Pacheco Santiago" };
 import Link from "next/link";
 import ProjectCard from "../project-card";
 import { projects } from "../project-data";
