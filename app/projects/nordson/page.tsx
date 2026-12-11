@@ -160,11 +160,11 @@ const sections: Section[] = [
 
 function MetricCard({ label, value }: Metric) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-5 shadow-xl shadow-black/20 md:p-6">
-      <div className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-300">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/60 md:p-6">
+      <div className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-700">
         {label}
       </div>
-      <div className="mt-3 break-words text-2xl font-semibold text-white md:text-3xl">
+      <div className="mt-3 break-words text-2xl font-semibold text-slate-900 md:text-3xl">
         {value}
       </div>
     </div>
@@ -177,12 +177,12 @@ function SnapshotGrid() {
       {snapshots.map((item) => (
         <div
           key={item.label}
-          className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+          className="rounded-2xl border border-slate-200 bg-white p-5"
         >
-          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-200">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-800">
             {item.label}
           </div>
-          <p className="mt-3 text-base leading-7 text-gray-200">{item.text}</p>
+          <p className="mt-3 text-base leading-7 text-slate-700">{item.text}</p>
         </div>
       ))}
     </div>
@@ -195,12 +195,12 @@ function MetaRow({ items }: { items: Metric[] }) {
       {items.map((item) => (
         <div
           key={item.label}
-          className="rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
+          className="rounded-2xl border border-slate-200 bg-white px-4 py-3"
         >
-          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-300">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-700">
             {item.label}
           </div>
-          <div className="mt-2 text-sm leading-6 text-gray-100">
+          <div className="mt-2 text-sm leading-6 text-slate-700">
             {item.value}
           </div>
         </div>
@@ -219,17 +219,16 @@ function MediaFrame({
   priority?: boolean;
 }) {
   return (
-    <div className="group overflow-hidden rounded-[2rem] border border-white/10 bg-black/25 shadow-xl shadow-black/20">
+    <div className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100 shadow-sm shadow-slate-200/60">
       <div className={`relative w-full ${className}`}>
         {item.type === "video" ? (
           <video
             src={item.src}
             aria-label={item.alt ?? item.caption ?? "Nordson project video"}
-            autoPlay
-            loop
+            controls
             muted
             playsInline
-            preload="metadata"
+            preload="none"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
           />
         ) : (
@@ -274,12 +273,12 @@ function VisualShell({
   children: ReactNode;
 }) {
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.04]">
-      <div className="border-b border-white/10 px-5 py-4">
-        <div className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-200">
+    <div className="overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white">
+      <div className="border-b border-slate-200 px-5 py-4">
+        <div className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-800">
           {eyebrow}
         </div>
-        <div className="mt-2 text-base font-semibold text-white">{title}</div>
+        <div className="mt-2 text-base font-semibold text-slate-900">{title}</div>
       </div>
       <div className="p-5">{children}</div>
     </div>
@@ -309,7 +308,7 @@ function CalibrationPlot() {
     .join(" ");
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
+    <div className="rounded-2xl border border-slate-200 bg-white p-3">
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
@@ -492,14 +491,14 @@ function SectionVisual({ id }: { id: string }) {
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-[1fr_0.75fr]">
           <CalibrationPlot />
-          <div className="rounded-2xl border border-sky-300/20 bg-sky-400/[0.10] p-5">
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-200">
+          <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-800">
               Interpolation
             </div>
-            <div className="mt-4 rounded-xl border border-sky-300/15 bg-white/[0.04] p-4 font-mono text-sm leading-7 text-gray-100">
+            <div className="mt-4 rounded-xl border border-blue-200 bg-white p-4 font-mono text-sm leading-7 text-slate-700">
               P = 48 + ((5.0 - 4.6) / (5.3 - 4.6)) × (54 - 48)
             </div>
-            <div className="mt-4 text-3xl font-semibold tracking-tight text-white">
+            <div className="mt-4 text-3xl font-semibold tracking-tight text-slate-900">
               ~51.4 kPa
             </div>
           </div>
@@ -618,11 +617,11 @@ function SectionVisual({ id }: { id: string }) {
               caption: "Scaled tray CAD",
             }}
           />
-          <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-6">
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-200">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-800">
               Constraint
             </div>
-            <p className="mt-4 text-base leading-7 text-gray-200">
+            <p className="mt-4 text-base leading-7 text-slate-700">
               The bigger tray worked on paper but failed the machine envelope.
               The next tray had to respect the robot and the lab setup.
             </p>
@@ -647,29 +646,29 @@ function SectionVisual({ id }: { id: string }) {
             caption: "Printed tray gap showed shrinkage from CAD target",
           }}
         />
-        <div className="rounded-2xl border border-amber-300/25 bg-amber-400/[0.08] p-6">
-          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-200">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6">
+          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-900">
             Calculation
           </div>
-          <div className="mt-5 grid gap-4 text-base text-gray-100">
-            <div className="flex justify-between gap-4 border-b border-amber-300/25 pb-2">
+          <div className="mt-5 grid gap-4 text-base text-slate-700">
+            <div className="flex justify-between gap-4 border-b border-amber-200 pb-2">
               <span>CAD target</span>
               <strong>354.25 mm</strong>
             </div>
-            <div className="flex justify-between gap-4 border-b border-amber-300/25 pb-2">
+            <div className="flex justify-between gap-4 border-b border-amber-200 pb-2">
               <span>Printed length</span>
               <strong>351.13 mm</strong>
             </div>
-            <div className="flex justify-between gap-4 border-b border-amber-300/25 pb-2">
+            <div className="flex justify-between gap-4 border-b border-amber-200 pb-2">
               <span>Shrinkage</span>
               <strong>3.12 mm</strong>
             </div>
-            <div className="rounded-xl border border-amber-300/25 bg-white/[0.04] p-4 font-mono text-sm">
+            <div className="rounded-xl border border-amber-200 bg-white p-4 font-mono text-sm">
               354.25 / 351.13 = 1.0089
             </div>
             <div className="flex items-end justify-between gap-4">
-              <span className="text-gray-200">XY compensation</span>
-              <strong className="text-4xl tracking-tight text-white">100.89%</strong>
+              <span className="text-slate-700">XY compensation</span>
+              <strong className="text-4xl tracking-tight text-slate-900">100.89%</strong>
             </div>
           </div>
         </div>
@@ -681,17 +680,17 @@ function SectionVisual({ id }: { id: string }) {
 function CaseSection({ section }: { section: Section }) {
   return (
     <section id={section.id} className="scroll-mt-28">
-      <div className="grid gap-6 rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 md:p-8">
+      <div className="grid gap-6 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60 md:p-8">
         <div>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-5xl">
-              <div className="text-sm font-semibold uppercase tracking-[0.18em] text-sky-200">
+              <div className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
                 {section.eyebrow}
               </div>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white md:text-4xl">
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">
                 {section.title}
               </h2>
-              <p className="mt-4 text-base leading-7 text-gray-100 md:text-lg md:leading-8">
+              <p className="mt-4 text-base leading-7 text-slate-700 md:text-lg md:leading-8">
                 {section.text}
               </p>
             </div>
@@ -709,7 +708,7 @@ function CaseSection({ section }: { section: Section }) {
             {section.points.map((point) => (
               <div
                 key={point}
-                className="rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-4 text-base leading-7 text-gray-100"
+                className="rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base leading-7 text-slate-700"
               >
                 {point}
               </div>
@@ -726,22 +725,22 @@ function CaseSection({ section }: { section: Section }) {
 function SideNav() {
   return (
     <aside className="hidden self-start xl:sticky xl:top-8 xl:block">
-      <div className="max-h-[calc(100vh-4rem)] overflow-y-auto rounded-[1.75rem] border border-white/10 bg-white/[0.045] p-5 shadow-2xl shadow-black/25 backdrop-blur">
+      <div className="max-h-[calc(100vh-4rem)] overflow-y-auto rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/60 backdrop-blur">
         <Link
           href="/projects"
-          className="block rounded-xl px-3 py-2 text-sm text-gray-200 transition hover:bg-white/[0.06] hover:text-white"
+          className="block rounded-xl px-3 py-2 text-sm text-slate-700 transition hover:bg-white hover:text-slate-900"
         >
           ← Project Gallery
         </Link>
 
-        <div className="mt-5 px-3 text-xs font-semibold uppercase tracking-[0.16em] text-amber-200">
+        <div className="mt-5 px-3 text-xs font-semibold uppercase tracking-[0.16em] text-amber-900">
           Featured Project
         </div>
 
         <nav className="mt-5 space-y-2 text-sm" aria-label="Nordson case study sections">
           <a
             href="#overview"
-            className="block rounded-xl px-3 py-2 text-gray-200 transition hover:bg-white/[0.06] hover:text-white"
+            className="block rounded-xl px-3 py-2 text-slate-700 transition hover:bg-white hover:text-slate-900"
           >
             Overview
           </a>
@@ -749,7 +748,7 @@ function SideNav() {
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="block rounded-xl px-3 py-2 text-gray-200 transition hover:bg-white/[0.06] hover:text-white"
+              className="block rounded-xl px-3 py-2 text-slate-700 transition hover:bg-white hover:text-slate-900"
             >
               {section.eyebrow.replace("/", "·")}
             </a>
@@ -764,7 +763,7 @@ export default function NordsonProjectPage() {
   return (
     <main
       id="main"
-      className="min-h-screen overflow-x-hidden bg-[linear-gradient(to_bottom,_#0b1020,_#172033_42%,_#080b12)] px-6 py-10 text-white md:px-10 md:py-14"
+      className="min-h-screen overflow-x-hidden bg-slate-50 px-6 py-10 text-slate-900 md:px-10 md:py-14"
     >
       <div className="mx-auto grid max-w-[1680px] gap-10 xl:grid-cols-[260px_minmax(0,1fr)]">
         <SideNav />
@@ -773,32 +772,32 @@ export default function NordsonProjectPage() {
           <nav className="mb-10 flex flex-wrap gap-3 text-sm xl:hidden">
             <Link
               href="/projects"
-              className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-gray-100 shadow-xl shadow-black/20 transition hover:border-sky-300/40 hover:bg-sky-400/[0.10]"
+              className="rounded-full border border-slate-200 bg-white px-4 py-2 text-slate-700 shadow-sm shadow-slate-200/60 transition hover:border-blue-200 hover:bg-blue-50"
             >
               ← Gallery
             </Link>
           </nav>
 
           <header id="overview" className="mb-14 scroll-mt-28">
-            <div className="inline-flex rounded-full border border-amber-300/30 bg-amber-400/[0.1] px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-amber-200 shadow-lg shadow-amber-950/20">
+            <div className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-amber-900 shadow-lg shadow-slate-200/60">
               Research case study
             </div>
 
-            <h1 className="mt-6 max-w-6xl text-5xl font-bold tracking-tight text-white md:text-6xl">
+            <h1 className="mt-6 max-w-6xl text-5xl font-bold tracking-tight text-slate-900 md:text-6xl">
               Automated Dispensing Workflow
             </h1>
 
-            <p className="mt-6 max-w-5xl text-xl leading-8 text-gray-100 md:text-2xl md:leading-9">
+            <p className="mt-6 max-w-5xl text-xl leading-8 text-slate-700 md:text-2xl md:leading-9">
               Fixture design, robot calibration, and validation.
             </p>
           </header>
 
-          <section className="mb-12 rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 md:p-8">
+          <section className="mb-12 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60 md:p-8">
             <div className="max-w-5xl">
-              <div className="text-sm font-semibold uppercase tracking-[0.18em] text-sky-200">
+              <div className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
                 Executive Summary
               </div>
-              <p className="mt-4 text-lg leading-8 text-gray-100">
+              <p className="mt-4 text-lg leading-8 text-slate-700">
                 Manual setup became a calibrated robot process. New fluid
                 testing is next.
               </p>
@@ -807,7 +806,7 @@ export default function NordsonProjectPage() {
                 <MetaRow items={projectMeta} />
               </div>
 
-              <div className="mt-5 rounded-2xl border border-amber-300/20 bg-amber-400/[0.08] px-5 py-4 text-base leading-7 text-amber-50">
+              <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-base leading-7 text-amber-900">
                 Hardest problem: the reference model did not match the physical
                 baseplate, so the fixture had to be rebuilt from measured
                 hardware instead of trusted CAD.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -26,11 +27,13 @@ export default function RootLayout({
       <body className={`${manrope.variable} font-sans antialiased`}>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"
         >
           Skip to main content
         </a>
+        <header className="site-header"><div className="wrap site-nav"><Link href="/" className="brand">Alex Pacheco Santiago<small>Mechanical Engineer</small></Link><nav aria-label="Main navigation" className="navlinks"><Link href="/projects">Projects</Link><Link href="/experience">Experience</Link><Link href="/about">About</Link><a href="/Resume.pdf" className="button primary" target="_blank" rel="noopener noreferrer">Résumé ↗</a></nav></div></header>
         {children}
+        <footer className="site-footer"><div className="wrap flex flex-wrap items-center justify-between gap-4 py-7 text-sm text-slate-600"><div><p className="font-bold text-slate-900">Alex Pacheco Santiago</p><p className="mt-1">San Diego, California</p></div><div className="flex flex-wrap gap-5"><a className="inline-link" href="mailto:apsfin1@gmail.com">Email</a><a className="inline-link" href="https://www.linkedin.com/in/alex-pacheco-santiago-4b5021295/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a className="inline-link" href="/Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a></div></div></footer>
         <Analytics />
         <SpeedInsights />
       </body>
