@@ -177,23 +177,13 @@ function ImageStoryCard({ block }: { block: StoryBlock }) {
           alt={block.image.alt}
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className={`transition duration-500 group-hover:scale-[1.025] ${
+          className={`transition duration-500  ${
             block.image.contain ? "object-contain p-5" : "object-cover"
           }`}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-
-        <div className="absolute bottom-5 left-5 right-5">
-          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-100">
-            {block.eyebrow}
-          </div>
-
-          <h3 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
-            {block.stat}
-          </h3>
-        </div>
       </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 p-4"><div><p className="eyebrow">{block.eyebrow}</p><p className="mt-1 text-lg font-extrabold">{block.stat}</p></div><a className="inline-link" href={block.image.src} target="_blank" rel="noopener noreferrer">Full size ↗</a></div>
     </div>
   );
 }
@@ -440,7 +430,7 @@ export default function ExperiencePage() {
         <SideMenu />
 
         <div className="min-w-0">
-          <header className="mb-14 border-t border-slate-200 pt-12">
+          <Link href="/experience" className="inline-link">← All experience</Link><header className="mb-8 mt-6">
             <h1 className="max-w-5xl text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
               Leica Biosystems <span className="text-slate-700">(Danaher)</span>
             </h1>
@@ -473,7 +463,7 @@ export default function ExperiencePage() {
             </div>
           </section>
 
-          <div className="grid gap-20">
+          <div className="grid gap-8">
             {storyBlocks.map((block, index) => (
               <StorySection
                 key={block.id}

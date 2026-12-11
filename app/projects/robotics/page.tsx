@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Robotics & Aerospace | Alex Pacheco Santiago" };
 import Image from "next/image";
 import Link from "next/link";
+import ProjectVideo from "../../project-video";
 
 type Metric = {
   label: string;
@@ -267,17 +268,9 @@ function MediaFrame({
 }) {
   return (
     <div className="group overflow-hidden rounded-[1.5rem] border border-slate-200 bg-slate-100 shadow-sm shadow-slate-200/60">
-      <div className={`relative w-full ${className}`}>
+      <div className={media.type === "video" ? "relative w-full" : `relative w-full ${className}`}>
         {media.type === "video" ? (
-          <video
-            src={media.src}
-            aria-label={media.alt ?? "Project video"}
-            controls
-            muted
-            playsInline
-            preload="none"
-            className="h-full w-full object-contain bg-slate-950"
-          />
+          <ProjectVideo src={media.src} label={media.alt ?? "Project recording"}/>
         ) : (
           <Image
             src={media.src}
@@ -285,7 +278,7 @@ function MediaFrame({
             fill
             priority={priority}
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className={`transition duration-500 group-hover:scale-[1.025] ${
+            className={`transition duration-500  ${
               media.contain ? "object-contain p-5" : "object-cover"
             }`}
           />
@@ -322,9 +315,9 @@ function CompactProjectCard({ project }: { project: ProjectCard }) {
           <div className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-800">
             {project.eyebrow}
           </div>
-          <h3 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
             {project.title}
-          </h3>
+          </h2>
           <p className="mt-3 text-sm leading-6 text-slate-700">{project.role}</p>
           <p className="mt-4 text-base leading-7 text-slate-700">
             {project.outcome}
@@ -344,11 +337,9 @@ function CompactProjectCard({ project }: { project: ProjectCard }) {
             {project.challenge}
           </div>
 
-          <div className="mt-5">
-            <SnapshotGrid snapshots={project.snapshots} />
-          </div>
+          <details className="engineering-details mt-5"><summary>Design details and results</summary><div className="mt-3"><SnapshotGrid snapshots={project.snapshots}/></div></details>
 
-          <div className="mt-5 grid grid-cols-3 gap-3">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {project.metrics.map((metric) => (
               <MetricPill key={metric.label} {...metric} />
             ))}

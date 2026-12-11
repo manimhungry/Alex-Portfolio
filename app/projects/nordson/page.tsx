@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ProjectVideo from "../../project-video";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -73,9 +74,9 @@ const sections: Section[] = [
     id: "system",
     eyebrow: "01 / System",
     title: "Manual process became an automated run",
-    text: "Taught the robot the tray path and dispense sequence.",
+    text: "Programmed indexed robot motion and dispensing, then corrected camera-to-syringe offsets using Nordson Find Mark machine vision.",
     points: [
-      "Tray path teaching",
+      "Machine vision offset correction",
       "Indexed dispense positions",
       "Robot motion plus dispense control",
     ],
@@ -220,17 +221,9 @@ function MediaFrame({
 }) {
   return (
     <div className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100 shadow-sm shadow-slate-200/60">
-      <div className={`relative w-full ${className}`}>
+      <div className={item.type === "video" ? "relative w-full" : `relative w-full ${className}`}>
         {item.type === "video" ? (
-          <video
-            src={item.src}
-            aria-label={item.alt ?? item.caption ?? "Nordson project video"}
-            controls
-            muted
-            playsInline
-            preload="none"
-            className="h-full w-full object-contain bg-slate-950"
-          />
+          <ProjectVideo src={item.src} label={item.alt ?? "Project recording"}/>
         ) : (
           <Image
             src={item.src}
@@ -238,7 +231,7 @@ function MediaFrame({
             fill
             priority={priority}
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className={`transition duration-500 group-hover:scale-[1.02] ${
+            className={`transition duration-500  ${
               item.contain
                 ? "object-contain p-4"
                 : "object-cover"
@@ -585,7 +578,7 @@ function SectionVisual({ id }: { id: string }) {
         </div>
         <div className="mt-3">
           <MediaFrame
-            className="h-[440px] md:h-[560px]"
+            className="h-64 md:h-[400px]"
             item={{
               type: "video",
               src: "/IMG_6773.mp4",
@@ -681,7 +674,7 @@ function CaseSection({ section }: { section: Section }) {
               <div className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-800">
                 {section.eyebrow}
               </div>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 md:text-4xl">
+              <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
                 {section.title}
               </h2>
               <p className="mt-4 text-base leading-7 text-slate-700 md:text-lg md:leading-8">
@@ -698,19 +691,10 @@ function CaseSection({ section }: { section: Section }) {
             )}
           </div>
 
-          <div className="mt-6 grid gap-3 md:grid-cols-3">
-            {section.points.map((point) => (
-              <div
-                key={point}
-                className="rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base leading-7 text-slate-700"
-              >
-                {point}
-              </div>
-            ))}
-          </div>
+          <ul className="mt-4 list-disc space-y-1 pl-5 text-sm leading-6 text-slate-700">{section.points.map(point=><li key={point}>{point}</li>)}</ul>
         </div>
 
-        <SectionVisual id={section.id} />
+        {section.id==="system" ? <SectionVisual id={section.id}/> : <details className="engineering-details"><summary>View technical evidence and images</summary><div className="mt-4"><SectionVisual id={section.id}/></div></details>}
       </div>
     </section>
   );
@@ -718,8 +702,8 @@ function CaseSection({ section }: { section: Section }) {
 
 function SideNav() {
   return (
-    <aside className="hidden self-start xl:sticky xl:top-8 xl:block">
-      <div className="max-h-[calc(100vh-4rem)] overflow-y-auto rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/60 backdrop-blur">
+    <aside className="hidden self-start xl:sticky xl:top-28 xl:block">
+      <div className="max-h-[calc(100vh-8rem)] overflow-y-auto rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/60 backdrop-blur">
         <Link
           href="/projects"
           className="block rounded-xl px-3 py-2 text-sm text-slate-700 transition hover:bg-white hover:text-slate-900"
@@ -792,8 +776,7 @@ export default function NordsonProjectPage() {
                 Executive Summary
               </div>
               <p className="mt-4 text-lg leading-8 text-slate-700">
-                Manual setup became a calibrated robot process. New fluid
-                testing is next.
+                Automated 100 dispensing positions in six minutes, compared with 20 positions in 30 minutes manually. Later fixture designs reached 170 and 240 positions.
               </p>
 
               <div className="mt-5">
@@ -819,7 +802,7 @@ export default function NordsonProjectPage() {
           </section>
 
           <MediaFrame
-            className="h-[560px] md:h-[780px]"
+            className="h-72 md:h-[440px]"
             priority
             item={{
               src: "/setup.jpg",
@@ -829,7 +812,8 @@ export default function NordsonProjectPage() {
             }}
           />
 
-          <div className="mt-12 grid gap-10">
+          <div className="mt-8 flex flex-wrap gap-2" aria-label="Case study sections">{sections.map(section=><a key={section.id} href={"#"+section.id} className="button">{section.eyebrow.split("/")[1]?.trim()}</a>)}</div>
+          <div className="mt-8 grid gap-6">
             {sections.map((section) => (
               <CaseSection key={section.id} section={section} />
             ))}
