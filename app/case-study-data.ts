@@ -5,7 +5,7 @@ export const caseStudies: CaseStudyData[] = [
     "id": "nordson",
     "eyebrow": "Wang Lab · UC San Diego · 2026",
     "title": "Automated Dispensing System",
-    "lead": "Designed keyed fixtures, calibrated 5 µL dispensing and programmed an automated, machine-vision-corrected workflow.",
+    "lead": "Designed fixtures and programmed a vision-guided robot for 5 µL liquid dispensing.",
     "tags": [
       "Mechanical design",
       "Robotics",
@@ -20,7 +20,7 @@ export const caseStudies: CaseStudyData[] = [
     "metrics": [
       [
         "25×",
-        "Manual dispensing rate"
+        "Speed vs. manual dispensing"
       ],
       [
         "5 µL",
@@ -28,7 +28,7 @@ export const caseStudies: CaseStudyData[] = [
       ],
       [
         "100 / 6 min",
-        "Demonstrated positions / run time"
+        "Programmed positions / time"
       ],
       [
         "240",
@@ -37,15 +37,14 @@ export const caseStudies: CaseStudyData[] = [
     ],
     "summaryTitle": "Dispensing and fixture development",
     "bullets": [
-      "Owned fixture design, robot setup, calibration and testing. Programmed indexed motion and corrected camera-to-syringe offsets using Nordson Find Mark.",
-      "Programmed a 100-position routine in six minutes versus 20 positions in 30 minutes manually.",
-      "Scaled a 10-slot fixture to larger trays; measured the physical baseplate and corrected reference CAD. Keyed mounts prevent backward loading.",
-      "Adjusted surface preparation and Z-height after visible row failures. Later fixture designs reached 170 and 240 positions."
+      "Designed fixtures, programmed indexed robot motion and corrected camera-to-syringe offsets with Nordson Find Mark.",
+      "Automated a routine previously performed manually at 20 positions per 30 minutes.",
+      "Scaled the 10-slot fixture to 170- and 240-position designs with keyed mounts."
     ],
     "featured": {
       "title": "Automated 100-position run",
       "src": "/nordson-100-dispense.mp4",
-      "caption": "Indexed 100-position routine; this recording uses a partially populated tray (50 sensors).",
+      "caption": "100-position routine with 50 sensors loaded.",
       "kind": "video",
       "poster": "/setup.jpg"
     },
@@ -59,29 +58,29 @@ export const caseStudies: CaseStudyData[] = [
       {
         "title": "Reference CAD: 40 mm spacing",
         "src": "/cad-reference-40mm.png",
-        "caption": "The reference hole pattern did not match the physical plate.",
+        "caption": "",
         "id": "cad-reality"
       },
       {
         "title": "Physical plate: 38 mm spacing",
         "src": "/real-plate-38mm.png",
-        "caption": "Measured the actual hardware to establish the fixture datums."
+        "caption": ""
       },
       {
         "title": "Corrected CAD sketch",
         "src": "/corrected-plate-38mm-sketch.png",
-        "caption": "Rebuilt the hole pattern using the measured 38 mm spacing."
+        "caption": "Updated the mounting pattern to 38 mm."
       },
       {
         "title": "Fixture layout",
         "src": "/corrected-plate-cad.png",
-        "caption": "Matched the tray to the physical hole pattern.",
+        "caption": "",
         "id": "fixture"
       },
       {
         "title": "Prong-style locking",
         "src": "/prong-lock-cad.png",
-        "caption": "Reduced placement and orientation ambiguity."
+        "caption": "Keyed mounts prevent backward loading."
       },
       {
         "title": "Attempt 1: visible failures",
@@ -97,30 +96,30 @@ export const caseStudies: CaseStudyData[] = [
       {
         "title": "Droplet formation",
         "src": "/IMG_6773.mp4",
-        "caption": "Slow-motion dispensing footage.",
+        "caption": "",
         "kind": "video",
         "poster": "/dispense-closeup.jpg"
       },
       {
-        "title": "Envelope-limited tray redesign",
+        "title": "Early tray redesign",
         "src": "/tray-178-cad.png",
-        "caption": "An early tray was redesigned to fit the usable robot travel. Subsequent keyed designs targeted 170 and 240 positions.",
+        "caption": "Reduced tray size to fit the robot’s available travel.",
         "id": "scale"
       },
       {
         "title": "Print shrinkage compensation",
         "src": "/tray-178-printed-shrinkage-gap.png",
-        "caption": "CAD: 354.25 mm; print: 351.13 mm; shortfall: 3.12 mm. Proposed scale compensation: 100.89% for this measured dimension; independent XY validation remains.",
+        "caption": "CAD: 354.25 mm; print: 351.13 mm. Proposed scale factor = 354.25 / 351.13 = 100.89%.",
         "id": "shrinkage"
       }
     ],
-    "status": "100-position routine demonstrated. The 170- and 240-position designs increase fixture capacity; volume and positional repeatability remain to be quantified."
+    "status": "Next: verify dispensing volume, positional repeatability and print compensation."
   },
   {
     "id": "direct-drive-turret",
     "eyebrow": "Triton Robotics · 2024–2026",
     "title": "Direct-Drive Turret Redesign",
-    "lead": "Replaced a belt-driven turret with a direct-drive architecture while improving access for servicing.",
+    "lead": "Converted a belt-driven turret to direct drive and improved service access.",
     "tags": [
       "SOLIDWORKS",
       "Waterjet",
@@ -130,7 +129,7 @@ export const caseStudies: CaseStudyData[] = [
     "hero": {
       "title": "Direct-drive assembly",
       "src": "/direct-drive-assembly.png",
-      "caption": "Motor, bearing stack and slip-ring integration."
+      "caption": ""
     },
     "metrics": [
       [
@@ -148,23 +147,23 @@ export const caseStudies: CaseStudyData[] = [
     ],
     "summaryTitle": "Transmission and mechanical packaging",
     "bullets": [
-      "Primary CAD owner for the mounting geometry, bearing stack and slip-ring clearance.",
-      "Packaged the motor, bearing stack and slip-ring path to retain service access. Replacing the 2:1 reduction with direct drive trades torque multiplication for output speed; motor sizing and dynamic margins require separate verification.",
-      "Designed and prototyped seven components and integrated the subsystem with the chassis; service time fell from 15 to 9 minutes."
+      "Designed seven components for motor mounting, bearing support and slip-ring clearance.",
+      "Integrated the turret with the chassis and reduced service time from 15 to 9 minutes.",
+      "The 1:1 drive trades torque multiplication for speed; motor torque and acceleration still need verification."
     ],
     "featured": {
       "title": "Full robot CAD",
       "src": "/integrated-robot.png",
-      "caption": "Direct-drive turret integrated into the full robot CAD."
+      "caption": ""
     },
     "gallery": [
       {
         "title": "Original turret architecture",
         "src": "/turret-overview.png",
-        "caption": "Original turret overview CAD."
+        "caption": ""
       }
     ],
-    "status": "Converted to 1:1 drive; service time decreased from 15 to 9 minutes."
+    "status": ""
   },
   {
     "id": "onboarding-aircraft",
@@ -180,7 +179,7 @@ export const caseStudies: CaseStudyData[] = [
     "hero": {
       "title": "Aircraft CAD layout",
       "src": "/CAD.png",
-      "caption": "V-tail aircraft design and packaging."
+      "caption": ""
     },
     "metrics": [
       [
@@ -194,14 +193,13 @@ export const caseStudies: CaseStudyData[] = [
     ],
     "summaryTitle": "Airframe fabrication and flight test",
     "bullets": [
-      "Led CAD layout, packaging, fabrication and V-tail integration.",
-      "Worked within a rapid build schedule while preparing for a controlled flight test.",
-      "Completed a shakedown flight and documented stability and integration issues."
+      "Led CAD layout, fabrication and V-tail integration.",
+      "Completed an initial flight test and documented stability and integration issues."
     ],
     "featured": {
       "title": "Shakedown flight",
       "src": "/Test.mp4",
-      "caption": "Recorded flight test.",
+      "caption": "",
       "kind": "video",
       "poster": "/Side.png"
     },
@@ -209,10 +207,10 @@ export const caseStudies: CaseStudyData[] = [
       {
         "title": "Fabricated airframe",
         "src": "/Side.png",
-        "caption": "Side view of the built aircraft."
+        "caption": ""
       }
     ],
-    "status": "Initial flight test completed; stability and integration improvements remained."
+    "status": ""
   },
   {
     "id": "ball-retrieval-robot",
@@ -228,12 +226,12 @@ export const caseStudies: CaseStudyData[] = [
     "hero": {
       "title": "Robot CAD assembly",
       "src": "/CADR.png",
-      "caption": "Drivetrain and retrieval mechanism."
+      "caption": ""
     },
     "metrics": [
       [
         "20 / 15 s",
-        "Balls at peak / time"
+        "Balls retrieved at peak"
       ],
       [
         "6 / 12",
@@ -246,14 +244,13 @@ export const caseStudies: CaseStudyData[] = [
     ],
     "summaryTitle": "Drivetrain and lift mechanism",
     "bullets": [
-      "Designed the drivetrain and lift, fabricated parts and tuned competition runs.",
-      "Worked on repeatability of intake and lift under the timed competition constraint.",
-      "Peak retrieval reached 20 balls in 15 seconds; the team placed sixth of twelve."
+      "Designed and fabricated drivetrain and lift components.",
+      "Tuned the intake and lifting mechanism during competition testing."
     ],
     "featured": {
       "title": "Robot test run",
       "src": "/Action.mp4",
-      "caption": "Recorded retrieval sequence.",
+      "caption": "",
       "kind": "video",
       "poster": "/Field.png"
     },
@@ -261,10 +258,10 @@ export const caseStudies: CaseStudyData[] = [
       {
         "title": "Competition field CAD",
         "src": "/Field.png",
-        "caption": "CAD representation of the competition environment."
+        "caption": ""
       }
     ],
-    "status": "Built and tested for competition. Repeatability was not formally evaluated."
+    "status": "Repeatability was not formally evaluated."
   },
   {
     "id": "leica",
@@ -280,7 +277,7 @@ export const caseStudies: CaseStudyData[] = [
     "hero": {
       "title": "CS2 scanner CAD",
       "src": "/leica-cs2-cad.png",
-      "caption": "Recovered CS2 scanner CAD; BOM agreement improved from 15/60 to 57/60.",
+      "caption": "",
       "id": "cs2-bom-recovery"
     },
     "metrics": [
@@ -303,34 +300,33 @@ export const caseStudies: CaseStudyData[] = [
     ],
     "summaryTitle": "CS2 CAD and BOM reconciliation",
     "bullets": [
-      "Reconciled CS2 scanner hardware with its CAD and BOM in SOLIDWORKS PDM, resolving broken mates and rebuilding assembly structure.",
-      "Added current hardware and removed obsolete components; BOM agreement improved from 15/60 to 57/60.",
-      "Checked fit, clearance and revisions and flagged discrepancies for engineering review.",
-      "Created and updated drawings under engineering review; autocollimator drawings were later used for manufacturing."
+      "Recovered the CS2 assembly in SOLIDWORKS PDM, repairing broken mates and missing references.",
+      "Replaced obsolete components and increased BOM agreement from 15/60 to 57/60.",
+      "Checked hardware fit, clearance and revision discrepancies."
     ],
     "featured": {
       "title": "Scanner CAD comparison",
       "src": "/leica-front-comparison.png",
-      "caption": "Two CAD representations of the CS2 scanner. Physical hardware was used separately to reconcile fit, clearance and revisions.",
+      "caption": "CAD configurations compared during scanner recovery.",
       "id": "cs2-hardware-checks"
     },
     "gallery": [
       {
         "title": "CAD recovery",
         "src": "/leica-cad-errors.png",
-        "caption": "Resolved legacy mate and reference errors; about 100 CAD issues corrected.",
+        "caption": "Repaired legacy mates and missing references.",
         "id": "cs2-cad-recovery"
       },
       {
         "title": "Hardware engineering team",
         "src": "/Team Image.jpg",
-        "caption": "Worked across design, manufacturing and V&V with the Leica Biosystems team.",
+        "caption": "",
         "id": "team-environment"
       },
       {
         "title": "CAD discrepancy and change log",
         "src": "/leica-traceability-tracker.png",
-        "caption": "Original Excel log documenting obsolete parts, missing components, mate errors and corrective actions."
+        "caption": "Excel log of component discrepancies and corrective actions."
       }
     ],
     "extra": [
@@ -346,7 +342,7 @@ export const caseStudies: CaseStudyData[] = [
       ],
       [
         "Design and drawing support",
-        "Drawing development",
+        "GD&T drawings",
         "Created and updated drawings under engineering review; autocollimator drawings were used for manufacturing."
       ],
       [
@@ -355,6 +351,6 @@ export const caseStudies: CaseStudyData[] = [
         "Inspected GT 450 stanchions for flatness, checked inventory and supported traceability records."
       ]
     ],
-    "status": "Work completed under engineering review."
+    "status": ""
   }
 ];
