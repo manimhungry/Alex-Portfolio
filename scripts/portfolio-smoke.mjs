@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const base=process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3000";
-const routes=["/","/projects","/projects/ex-vivo","/projects/nordson","/projects/robotics","/experience","/experience/leica","/about"];
+const routes=["/","/projects","/projects/ex-vivo","/projects/nordson","/projects/robotics","/experience","/experience/leica","/experience/thomson","/projects/robotics/direct-drive-turret","/projects/robotics/onboarding-aircraft","/projects/robotics/ball-retrieval-robot","/about"];
 const videos=["/Test.mp4","/Action.mp4","/IMG_6773.mp4","/nordson-100-dispense.mp4"];
 for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break;}catch{}if(i===59)throw Error("Local server did not start");await new Promise(r=>setTimeout(r,1000));}
 const browser=await chromium.launch({headless:true});
@@ -18,7 +18,18 @@ try {
      const width=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,viewport:window.innerWidth}));
      if(width.doc>width.viewport+2)errors.push(route+" horizontal overflow at "+viewport.width+": "+JSON.stringify(width));
      const links=await page.locator("a[href]").evaluateAll(items=>items.map(a=>a.getAttribute("href")).filter(Boolean));
-     for(const link of links){if(link.startsWith("/")&&!link.startsWith("//")&&!/\.(?:pdf|png|jpe?g|webp|mp4|mov)$/i.test(link)){const [path]=link.split("#");if(!routes.includes(path))errors.push(route+" unknown route "+link);}}
+     for(const link of links){if(link.startsWith("/")&&!link.startsWith("//")&&!/\.(?:pdf|png|jpe?g|webp|svg|mp4|mov)$/i.test(link)){const [path]=link.split("#");if(!routes.includes(path))errors.push(route+" unknown route "+link);}}
+     for(const image of await page.locator("main img").all()){
+       const alt=await image.getAttribute("alt");
+       if(alt===null)errors.push(route+" image missing alt text");
+       try{
+         await image.scrollIntoViewIfNeeded();
+         await image.evaluate(img=>img.decode());
+         if(!(await image.evaluate(img=>img.naturalWidth>0)))errors.push(route+" image has no decoded width");
+       }catch(e){errors.push(route+" image failed: "+(await image.getAttribute("src"))+" "+e.message);}
+     }
+     const unnamed=await page.locator("main a").evaluateAll(links=>links.filter(a=>!a.textContent?.trim()&&!a.getAttribute("aria-label")&&!a.querySelector("img[alt]:not([alt=''])")).length);
+     if(unnamed)errors.push(route+" unnamed links: "+unnamed);
      console.log("Route OK",viewport.width,route);
    }
    await page.close();
@@ -26,7 +37,7 @@ try {
  const pdf=await fetch(base+"/Resume.pdf",{method:"HEAD"});assert.equal(pdf.status,200,"Resume");
  for(const src of videos){const response=await fetch(base+src,{method:"HEAD"});assert.equal(response.status,200,src+" HTTP status");assert.match(response.headers.get("content-type")||"",/video\/mp4|application\/octet-stream/i,src+" MIME");console.log("Video asset OK",src);}
  const page=await browser.newPage();
- for(const route of ["/projects/nordson","/projects/robotics"]){
+ for(const route of ["/projects/nordson","/projects/robotics/onboarding-aircraft","/projects/robotics/ball-retrieval-robot"]){
    await page.goto(base+route,{waitUntil:"domcontentloaded"});
    await page.locator("details").evaluateAll(nodes=>nodes.forEach(node=>node.open=true));
    for(const video of await page.locator("video").all()){
