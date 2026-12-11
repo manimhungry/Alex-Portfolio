@@ -44,3 +44,20 @@ img { max-width:100%; }
 .engineering-details summary { font-weight:750; font-size:14px; color:var(--blue); cursor:pointer; padding-block:5px; }
 .engineering-details[open] summary { margin-bottom:6px; }
 @media(max-width:480px){ .video-stage { aspect-ratio:4/3; } .video-links { padding:10px; } }
+
+/* Final case-study polish: consistent alignment and readable metrics on narrow screens. */
+main { min-width:0; }
+.display { overflow-wrap:break-word; }
+.metric-value { font-variant-numeric:tabular-nums; }
+.project-card { min-width:0; }
+.project-card:focus-visible { outline-offset:3px; }
+figure { min-width:0; }
+figure figcaption { overflow-wrap:anywhere; }
+@media(max-width:640px){
+  .display { font-size:clamp(32px,9vw,43px); }
+  .metric-value { font-size:clamp(21px,6.2vw,27px); }
+  .metric-label { font-size:12px; }
+  .navlinks { column-gap:14px; row-gap:4px; }
+  .navlinks .button,.navlinks a:not(.button) { min-height:44px; }
+  .site-nav { gap:5px; }
+}
