@@ -513,8 +513,8 @@ export default function ProjectsPage() {
 
         <section id="ex-vivo" className="mb-12 scroll-mt-24">
           <Link href="/projects/ex-vivo" className="grid gap-6 overflow-hidden rounded-[2rem] border border-sky-300/30 bg-white/[0.045] p-5 transition hover:border-sky-300/60 md:p-7 lg:grid-cols-2 lg:items-center">
-            <div><p className="text-xs font-semibold uppercase tracking-widest text-sky-200">Latest project · MAE 191</p><h2 className="mt-3 text-4xl font-bold">Ex Vivo Muscle Testing Fixture</h2><p className="mt-4 leading-7 text-gray-200">Individual mechanical fixture design, statics, precision clamps, prototype iteration and manufacturing handoff.</p><div className="mt-5 grid grid-cols-2 gap-3"><MetricPill label="Design load" value="0.5 N"/><MetricPill label="Custom parts" value="6"/><MetricPill label="Specimen axis target" value="22 mm"/><MetricPill label="Drawings" value="6"/></div><p className="mt-5 text-sm font-semibold text-sky-200">Open full case study →</p></div>
-            <MediaFrame priority className="h-80 md:h-[420px]" media={{src:"/ex-vivo/assembly.jpg",alt:"Final ex vivo fixture CAD assembly",contain:true}}/>
+            <div><p className="text-xs font-semibold uppercase tracking-widest text-sky-200">Latest project · MAE 191</p><h2 className="mt-3 text-4xl font-bold">Ex Vivo Muscle Testing Fixture</h2><p className="mt-4 leading-7 text-gray-200">Precision fixture design, prototyping, statics and manufacturing handoff.</p><div className="mt-5 grid grid-cols-2 gap-3"><MetricPill label="Design load" value="0.5 N"/><MetricPill label="Custom parts" value="6"/><MetricPill label="Specimen axis target" value="22 mm"/><MetricPill label="Drawings" value="6"/></div><p className="mt-5 text-sm font-semibold text-sky-200">Open full case study →</p></div>
+            <MediaFrame priority className="h-80 md:h-[420px]" media={{src:"/ex-vivo/prototype-final.jpg",alt:"Assembled prototype with wire EDM trial part",contain:true}}/>
           </Link>
         </section>
         <FeaturedProject />

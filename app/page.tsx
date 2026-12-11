@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const projects = [
-  { title: "Ex Vivo Muscle Testing Fixture", context: "UC San Diego · Individual design", description: "Precision mechanical fixture, split clamps, statics, prototype iteration and manufacturing drawings.", image: "/ex-vivo/assembly.jpg", alt: "Final fixture assembly CAD with the lab's separate bath", href: "/projects/ex-vivo", tag: "Mechanical design" },
+  { title: "Ex Vivo Muscle Testing Fixture", context: "UC San Diego · Individual design", description: "Precision fixture design, statics and prototyping.", image: "/ex-vivo/prototype-final.jpg", alt: "Assembled fixture prototype with wire EDM trial part", href: "/projects/ex-vivo", tag: "Mechanical design" },
   { title: "Automated Dispensing", context: "Wang Lab · Research", description: "Robotic fixture design, machine vision and calibration. 25× the manual dispensing rate.", image: "/setup.jpg", alt: "Nordson robotic dispensing setup", href: "/projects/nordson", tag: "Automation" },
   { title: "Direct Drive Turret", context: "Triton Robotics", description: "Motor, bearing and slip-ring integration. Service time reduced from 15 to 9 minutes.", image: "/direct-drive-assembly.png", alt: "Direct drive turret CAD", href: "/projects#direct-drive-turret", tag: "Robotics" },
   { title: "Scanner Hardware Engineering", context: "Leica Biosystems", description: "CAD and BOM reconciliation, verification and validation, manufacturing support.", image: "/leica-cs2-cad.png", alt: "CS2 scanner CAD", href: "/experience#cs2-cad-recovery", tag: "Hardware V&V" },
@@ -30,14 +30,14 @@ export default function Home() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">Mechanical engineer · UC San Diego</p>
             <h1 className="mt-5 text-5xl font-bold tracking-tight md:text-6xl">Hey, I&apos;m Alex!</h1>
             <p className="mt-5 text-2xl font-semibold leading-snug text-slate-100 md:text-3xl">I design, build and test hardware.</p>
-            <p className="mt-5 max-w-xl text-base leading-8 text-slate-300">I enjoy working through the math, building prototypes, figuring out why something failed, and making it better. My experience spans product development, robotics, manufacturing and experimental testing.</p>
+            <p className="mt-5 max-w-xl text-base leading-8 text-slate-300">I enjoy working through the math, building prototypes and making hardware better.</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/projects" className="rounded-full bg-sky-300 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-sky-200">Explore my work</Link>
               <a href="https://www.linkedin.com/in/alex-pacheco-santiago-4b5021295/" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold hover:border-sky-300">LinkedIn</a>
             </div>
           </div>
           <Link href="/projects/ex-vivo" className="group overflow-hidden rounded-3xl border border-white/15 bg-[#151e30] shadow-2xl shadow-black/40 hover:border-sky-300/60">
-            <div className="relative aspect-[1.45] bg-slate-200"><Image src="/ex-vivo/assembly.jpg" alt="CAD of my ex vivo muscle testing fixture" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain"/></div>
+            <div className="relative aspect-[1.45] bg-slate-200"><Image src="/ex-vivo/prototype-final.jpg" alt="Assembled ex vivo fixture and wire EDM trial part" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain"/></div>
             <div className="p-5">
               <p className="text-xs font-semibold uppercase tracking-widest text-sky-200">Latest project · Fall 2026</p>
               <h2 className="mt-2 text-xl font-semibold">Ex Vivo Muscle Testing Fixture</h2>
