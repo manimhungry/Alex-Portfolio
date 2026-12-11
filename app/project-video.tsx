@@ -19,7 +19,7 @@ export default function ProjectVideo({src,label}:{src:string;label:string}){
   return <div className="project-video">
     <div className="video-stage">
       {failed ? <div className="video-error" role="status"><p className="font-bold">Video could not load</p><p className="mt-2 text-sm">Try the alternate source or open the original recording.</p><button type="button" className="button mt-4" onClick={()=>retry(!alternate)}>{alternate?"Retry site video":"Try alternate source"}</button></div> :
-      <video key={attempt} controls playsInline preload="metadata" poster={info?.poster} aria-label={label} onError={()=>setFailed(true)} className="h-full w-full object-contain">
+      <video key={attempt} controls playsInline preload="none" poster={info?.poster} aria-label={label} onError={()=>setFailed(true)} className="h-full w-full object-contain">
         <source src={alternate?backup:src} type="video/mp4"/>
         Your browser does not support video playback. <a href={src}>Open the recording</a>.
       </video>}
