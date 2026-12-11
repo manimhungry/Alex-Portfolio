@@ -13,7 +13,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://alex-portfolio-topaz.vercel.app"),
   title: "Alex Pacheco Santiago | Mechanical Engineer",
+  openGraph: {title:"Alex Pacheco Santiago | Mechanical Engineer",description:"Engineering portfolio: hardware design, manufacturing and test.",images:["/ex-vivo/assembly-native.webp"]},
   description:
     "Hardware design, manufacturing, robotics and experimental testing. Engineering portfolio of Alex Pacheco Santiago.",
 };
