@@ -35,6 +35,7 @@ try {
    await page.close();
  }
  const pdf=await fetch(base+"/Resume.pdf",{method:"HEAD"});assert.equal(pdf.status,200,"Resume");
+ for(const name of ["baseplate","stem-holder","mounting-block","attachment-arm","sensor-bracket","force-adapter"]){const response=await fetch(base+"/ex-vivo/drawings/"+name+".pdf",{method:"HEAD"});assert.equal(response.status,200,name+" drawing");assert.match(response.headers.get("content-type")||"",/application\/pdf/i); }
  for(const src of videos){const response=await fetch(base+src,{method:"HEAD"});assert.equal(response.status,200,src+" HTTP status");assert.match(response.headers.get("content-type")||"",/video\/mp4|application\/octet-stream/i,src+" MIME");console.log("Video asset OK",src);}
  const page=await browser.newPage();
  for(const route of ["/projects/nordson","/projects/robotics/onboarding-aircraft","/projects/robotics/ball-retrieval-robot"]){
