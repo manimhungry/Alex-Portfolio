@@ -1,5 +1,5 @@
 @import "tailwindcss";
-:root { --background:#f7f9fc; --foreground:#142236; --ink:#142236; --muted:#526477; --line:#dce4ec; --blue:#2867ad; --blue-soft:#edf4fc; --hero:#f0f5fb; }
+:root { --background:#f7f9fc; --foreground:#142236; --ink:#142236; --muted:#526477; --line:#dce4ec; --blue:#1553a5; --blue-soft:#edf4fc; --hero:#f0f5fb; }
 @theme inline { --color-background:var(--background); --color-foreground:var(--foreground); --font-sans:var(--font-manrope); }
 html { font-family:var(--font-manrope),Arial,Helvetica,sans-serif; scroll-padding-top:100px; }
 body { margin:0; background:var(--background); color:var(--foreground); }
@@ -16,7 +16,7 @@ img { max-width:100%; }
 .button { display:inline-flex; min-height:44px; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:9px; padding:10px 17px; font-size:14px; font-weight:750; background:#fff; color:var(--ink); transition:background .15s,border-color .15s; }
 .button:hover { border-color:#80a2cb; background:#eef5ff; }
 .button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
-.button.primary:hover { background:#20558f; }
+.button.primary:hover { background:#103e7b; }
 .eyebrow { color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
 .lead { color:var(--muted); font-size:clamp(16px,2vw,19px); line-height:1.75; }
 .display { font-size:clamp(37px,5.3vw,64px); font-weight:800; letter-spacing:-.045em; line-height:1.07; }
