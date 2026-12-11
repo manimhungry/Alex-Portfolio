@@ -36,7 +36,7 @@ export default function RootLayout({
         </a>
         <header className="site-header"><div className="wrap site-nav"><Link href="/" className="brand">Alex Pacheco Santiago<small>Mechanical Engineer</small></Link><SiteNavigation /></div></header>
         {children}
-        <footer className="site-footer"><div className="wrap flex flex-wrap items-center justify-between gap-4 py-7 text-sm text-slate-600"><div><p className="font-bold text-slate-900">Alex Pacheco Santiago</p><p className="mt-1">San Diego, California</p></div><div className="flex flex-wrap gap-5"><a className="inline-link" href="mailto:apsfin1@gmail.com">Email</a><a className="inline-link" href="https://www.linkedin.com/in/alex-pacheco-santiago-4b5021295/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a className="inline-link" href="/Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a></div></div></footer>
+        <footer className="site-footer"><div className="wrap flex flex-wrap items-center justify-between gap-4 py-7 text-sm"><div><p className="footer-name font-bold">Alex Pacheco Santiago</p><p className="mt-1">San Diego, California</p></div><div className="flex flex-wrap gap-5"><a className="inline-link" href="mailto:apsfin1@gmail.com">Email</a><a className="inline-link" href="https://www.linkedin.com/in/alex-pacheco-santiago-4b5021295/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a className="inline-link" href="/Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a></div></div></footer>
         <Analytics />
         <SpeedInsights />
       </body>
