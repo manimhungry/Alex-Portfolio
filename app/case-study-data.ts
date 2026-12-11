@@ -39,7 +39,7 @@ export const caseStudies: CaseStudyData[] = [
     "bullets": [
       "Owned fixture design, robot setup, calibration and testing. Programmed indexed motion and corrected camera-to-syringe offsets using Nordson Find Mark.",
       "Automated 100 positions in six minutes versus 20 positions in 30 minutes manually.",
-      "Measured the physical baseplate and corrected the reference CAD; added a prong-style lock to locate the tray repeatably.",
+      "Scaled a 10-slot fixture to larger trays; measured the physical baseplate and corrected reference CAD. Keyed mounts prevent backward loading.",
       "Iterated surface preparation, Z-height and pressure after visible row failures. Later fixture designs reached 170 and 240 positions."
     ],
     "featured": {
@@ -154,7 +154,7 @@ export const caseStudies: CaseStudyData[] = [
     "bullets": [
       "Primary CAD owner for the mounting geometry, bearing stack and slip-ring clearance.",
       "Packaged the motor, bearings and slip-ring path without sacrificing service access.",
-      "Designed seven components and integrated the subsystem with the chassis."
+      "Designed and prototyped seven components and integrated the subsystem with the chassis; service time fell from 15 to 9 minutes."
     ],
     "featured": {
       "title": "Integrated robot",
@@ -299,7 +299,7 @@ export const caseStudies: CaseStudyData[] = [
     "title": "Scanner Hardware Engineering",
     "lead": "Hardware engineering internship spanning CS2 CAD/BOM recovery, manufacturing drawings, verification and production hardware support.",
     "tags": [
-      "SOLIDWORKS",
+      "SOLIDWORKS PDM",
       "GD&T",
       "V&V",
       "Manufacturing"
@@ -329,7 +329,7 @@ export const caseStudies: CaseStudyData[] = [
     ],
     "summaryTitle": "From legacy CAD to production hardware",
     "bullets": [
-      "Reconciled the scanner CAD and BOM against as-built hardware, resolving broken mates and rebuilding assembly structure.",
+      "Reconciled CS2 scanner hardware with its CAD and BOM in SOLIDWORKS PDM, resolving broken mates and rebuilding assembly structure.",
       "Added current hardware and removed obsolete components; BOM agreement improved from 15/60 to 57/60.",
       "Checked fit, clearance and revisions and flagged discrepancies for engineering review.",
       "Created and updated drawings under engineering review; autocollimator drawings were later used for manufacturing."
@@ -380,7 +380,7 @@ export const caseStudies: CaseStudyData[] = [
       [
         "Verification and testing",
         "5 V&V procedures",
-        "Verified behavior, XY travel and screen-wipe durability."
+        "Verified behavior and XY travel; completed three 360-cycle wipe durability tests."
       ],
       [
         "Design and drawing support",
@@ -389,8 +389,8 @@ export const caseStudies: CaseStudyData[] = [
       ],
       [
         "Quality and traceability",
-        "~100 parts inspected",
-        "Inspected parts, checked inventory and supported traceability records."
+        "~100 stanchions inspected",
+        "Inspected GT 450 stanchions for flatness, checked inventory and supported traceability records."
       ]
     ],
     "status": "Contributed to scanner CAD/BOM recovery, manufacturing and verification under engineering review. Results describe internship contributions, not independent product ownership."
