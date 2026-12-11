@@ -28,7 +28,7 @@ export const caseStudies: CaseStudyData[] = [
       ],
       [
         "100 / 6 min",
-        "Validated positions / run time"
+        "Demonstrated positions / run time"
       ],
       [
         "240",
@@ -92,7 +92,7 @@ export const caseStudies: CaseStudyData[] = [
       {
         "title": "Attempt 2: no visible failures",
         "src": "/dispense-attempt-2-success.png",
-        "caption": "After cleaning and adjusting Z-height and pressure (52 kPa). The recorded Z-height was 82.5; units were not specified."
+        "caption": "After surface cleaning and adjustments to Z-height and pressure (52 kPa), no visible row failures were observed in this attempt."
       },
       {
         "title": "Droplet formation",
@@ -104,7 +104,7 @@ export const caseStudies: CaseStudyData[] = [
       {
         "title": "Envelope-limited tray redesign",
         "src": "/tray-178-cad.png",
-        "caption": "An earlier 261-slot concept exceeded usable travel; the revised 178-slot tray fit the setup. This is an earlier iteration, not the final capacity.",
+        "caption": "Earlier envelope study: a 261-slot concept exceeded usable travel; a revised 178-slot layout fit the setup. Separately, later 170- and 240-position keyed fixture designs are reported on the résumé; these are design capacities, not full-tray validation results.",
         "id": "scale"
       },
       {
@@ -114,7 +114,7 @@ export const caseStudies: CaseStudyData[] = [
         "id": "shrinkage"
       }
     ],
-    "status": "100 positions were demonstrated in six minutes. Later 170- and 240-position fixture designs are design capacities, not confirmed full-tray validation results."
+    "status": "Demonstrated 100 positions in six minutes. The later 170- and 240-position fixture capacities are design results, not confirmed full-tray validation. The pressure interpolation estimates a target setting; it does not establish dispense accuracy or repeatability."
   },
   {
     "id": "direct-drive-turret",
@@ -166,11 +166,6 @@ export const caseStudies: CaseStudyData[] = [
         "title": "Original turret architecture",
         "src": "/turret-overview.png",
         "caption": "Original turret overview CAD."
-      },
-      {
-        "title": "Direct-drive assembly",
-        "src": "/direct-drive-assembly.png",
-        "caption": "Revised assembly showing the direct-drive layout."
       }
     ],
     "status": "Converted to 1:1 drive; service time decreased from 15 to 9 minutes."
@@ -219,11 +214,6 @@ export const caseStudies: CaseStudyData[] = [
       "poster": "/Side.png"
     },
     "gallery": [
-      {
-        "title": "Aircraft CAD",
-        "src": "/CAD.png",
-        "caption": "Mechanical layout and V-tail geometry."
-      },
       {
         "title": "Fabricated airframe",
         "src": "/Side.png",
@@ -281,11 +271,6 @@ export const caseStudies: CaseStudyData[] = [
     },
     "gallery": [
       {
-        "title": "Mechanical assembly",
-        "src": "/CADR.png",
-        "caption": "CAD of the retrieval robot."
-      },
-      {
         "title": "Competition field",
         "src": "/Field.png",
         "caption": "Physical competition environment."
@@ -307,7 +292,8 @@ export const caseStudies: CaseStudyData[] = [
     "hero": {
       "title": "CS2 scanner CAD",
       "src": "/leica-cs2-cad.png",
-      "caption": "Recovered scanner assembly model."
+      "caption": "Recovered CS2 scanner CAD; BOM agreement improved from 15/60 to 57/60.",
+      "id": "cs2-bom-recovery"
     },
     "metrics": [
       [
@@ -337,7 +323,8 @@ export const caseStudies: CaseStudyData[] = [
     "featured": {
       "title": "Physical scanner comparison",
       "src": "/leica-front-comparison.png",
-      "caption": "Compared CAD against as-built hardware."
+      "caption": "Compared actual hardware with CAD, checking fit, clearance and revisions.",
+      "id": "cs2-hardware-checks"
     },
     "gallery": [
       {
@@ -345,18 +332,6 @@ export const caseStudies: CaseStudyData[] = [
         "src": "/leica-cad-errors.png",
         "caption": "Resolved legacy mate and reference errors; about 100 CAD issues corrected.",
         "id": "cs2-cad-recovery"
-      },
-      {
-        "title": "BOM recovery",
-        "src": "/leica-cs2-cad.png",
-        "caption": "Reconciled the CS2 BOM with current hardware, from 15/60 to 57/60.",
-        "id": "cs2-bom-recovery"
-      },
-      {
-        "title": "Hardware checks",
-        "src": "/leica-front-comparison.png",
-        "caption": "Compared actual hardware, fit, clearance and revisions.",
-        "id": "cs2-hardware-checks"
       },
       {
         "title": "Manufacturing drawings",
