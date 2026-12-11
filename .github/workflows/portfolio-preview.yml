@@ -1,12 +1,12 @@
 name: Portfolio preview smoke test
 on:
   push:
-    branches: [portfolio-v2]
+    branches: [portfolio-v2, main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: portfolio-preview-smoke
+  group: portfolio-smoke-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   browser:
