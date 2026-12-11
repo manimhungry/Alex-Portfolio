@@ -35,7 +35,7 @@ export const caseStudies: CaseStudyData[] = [
         "Largest fixture design"
       ]
     ],
-    "summaryTitle": "From manual dispensing to automation",
+    "summaryTitle": "Dispensing and fixture development",
     "bullets": [
       "Owned fixture design, robot setup, calibration and testing. Programmed indexed motion and corrected camera-to-syringe offsets using Nordson Find Mark.",
       "Programmed a 100-position routine in six minutes versus 20 positions in 30 minutes manually.",
@@ -92,7 +92,7 @@ export const caseStudies: CaseStudyData[] = [
       {
         "title": "Attempt 2: no visible failures",
         "src": "/dispense-attempt-2-success.png",
-        "caption": "Partial-tray test after cleaning and Z-height adjustment at 52 kPa. No visible row failures; individual effects and repeatability were not isolated."
+        "caption": "After cleaning and adjusting Z-height at 52 kPa, this partial-tray test showed no visible row failures."
       },
       {
         "title": "Droplet formation",
@@ -104,7 +104,7 @@ export const caseStudies: CaseStudyData[] = [
       {
         "title": "Envelope-limited tray redesign",
         "src": "/tray-178-cad.png",
-        "caption": "Initial 10-position fixture → larger envelope study → revised tray within usable robot travel. This earlier CAD image shows 22 × 8 = 176 visible rectangular slots; later keyed fixture designs targeted 170 and 240 positions.",
+        "caption": "An early tray was redesigned to fit the usable robot travel. Subsequent keyed designs targeted 170 and 240 positions.",
         "id": "scale"
       },
       {
@@ -114,7 +114,7 @@ export const caseStudies: CaseStudyData[] = [
         "id": "shrinkage"
       }
     ],
-    "status": "100-position routine demonstrated; the recording is a partial-tray test. Later 170- and 240-position fixture capacities are design results. Repeated measurements, positional variation and volume verification at the selected pressure remain unquantified."
+    "status": "100-position routine demonstrated. The 170- and 240-position designs increase fixture capacity; volume and positional repeatability remain to be quantified."
   },
   {
     "id": "direct-drive-turret",
@@ -146,10 +146,10 @@ export const caseStudies: CaseStudyData[] = [
         "Designed components"
       ]
     ],
-    "summaryTitle": "From belt drive to direct drive",
+    "summaryTitle": "Transmission and mechanical packaging",
     "bullets": [
       "Primary CAD owner for the mounting geometry, bearing stack and slip-ring clearance.",
-      "Packaged the motor, bearing stack and slip-ring path to retain access for servicing. Moving from 2:1 to 1:1 changes speed and torque transmission; quantitative torque margin and dynamic validation are not documented here.",
+      "Packaged the motor, bearing stack and slip-ring path to retain service access. Replacing the 2:1 reduction with direct drive trades torque multiplication for output speed; motor sizing and dynamic margins require separate verification.",
       "Designed and prototyped seven components and integrated the subsystem with the chassis; service time fell from 15 to 9 minutes."
     ],
     "featured": {
@@ -192,7 +192,7 @@ export const caseStudies: CaseStudyData[] = [
         "Shakedown flight"
       ]
     ],
-    "summaryTitle": "From CAD to flight test",
+    "summaryTitle": "Airframe fabrication and flight test",
     "bullets": [
       "Led CAD layout, packaging, fabrication and V-tail integration.",
       "Worked within a rapid build schedule while preparing for a controlled flight test.",
@@ -212,7 +212,7 @@ export const caseStudies: CaseStudyData[] = [
         "caption": "Side view of the built aircraft."
       }
     ],
-    "status": "Rapid build and shakedown flight complete. Stability and integration issues were documented; aerodynamic qualification was not demonstrated."
+    "status": "Initial flight test completed; stability and integration improvements remained."
   },
   {
     "id": "ball-retrieval-robot",
@@ -244,7 +244,7 @@ export const caseStudies: CaseStudyData[] = [
         "Competition window"
       ]
     ],
-    "summaryTitle": "From mechanism design to competition",
+    "summaryTitle": "Drivetrain and lift mechanism",
     "bullets": [
       "Designed the drivetrain and lift, fabricated parts and tuned competition runs.",
       "Worked on repeatability of intake and lift under the timed competition constraint.",
@@ -264,7 +264,7 @@ export const caseStudies: CaseStudyData[] = [
         "caption": "CAD representation of the competition environment."
       }
     ],
-    "status": "Built and tested for competition. Peak retrieval and competition placement are reported; no defined repeatability acceptance criterion is available."
+    "status": "Built and tested for competition. Repeatability was not formally evaluated."
   },
   {
     "id": "leica",
@@ -301,7 +301,7 @@ export const caseStudies: CaseStudyData[] = [
         "V&V procedures"
       ]
     ],
-    "summaryTitle": "From legacy CAD to production hardware",
+    "summaryTitle": "CS2 CAD and BOM reconciliation",
     "bullets": [
       "Reconciled CS2 scanner hardware with its CAD and BOM in SOLIDWORKS PDM, resolving broken mates and rebuilding assembly structure.",
       "Added current hardware and removed obsolete components; BOM agreement improved from 15/60 to 57/60.",
@@ -347,7 +347,7 @@ export const caseStudies: CaseStudyData[] = [
       [
         "Design and drawing support",
         "Drawing development",
-        "Created and updated drawings under engineering review; autocollimator drawings were used for manufacturing. Original drawing files are not shown."
+        "Created and updated drawings under engineering review; autocollimator drawings were used for manufacturing."
       ],
       [
         "Quality and traceability",
@@ -355,6 +355,6 @@ export const caseStudies: CaseStudyData[] = [
         "Inspected GT 450 stanchions for flatness, checked inventory and supported traceability records."
       ]
     ],
-    "status": "Contributed to scanner CAD/BOM recovery, manufacturing and verification under engineering review. Results describe internship contributions, not independent product ownership."
+    "status": "Work completed under engineering review."
   }
 ];
