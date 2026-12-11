@@ -36,10 +36,10 @@ type ProjectCard = {
 };
 
 const starMetrics: Metric[] = [
-  { label: "Status", value: "Active" },
+  { label: "Rate", value: "25×" },
   { label: "Validation", value: "100 positions" },
-  { label: "Scale-Up", value: "178 slots" },
-  { label: "Next", value: "New fluid" },
+  { label: "Scale-Up", value: "240 positions" },
+  { label: "Target", value: "5 µL" },
 ];
 
 const currentBuildMetrics: Metric[] = [
@@ -334,7 +334,7 @@ function FeaturedProject() {
         <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
             <div className="inline-flex rounded-full border border-amber-300/30 bg-amber-400/[0.12] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-amber-200">
-              Featured Project / Active Lab Work
+              Research case study
             </div>
 
             <h2 className="mt-5 max-w-4xl text-4xl font-bold tracking-tight text-white md:text-5xl">
@@ -348,9 +348,9 @@ function FeaturedProject() {
             <div className="mt-5 max-w-3xl">
               <MetaRow
                 items={[
-                  { label: "Context", value: "Wang Lab / active" },
+                  { label: "Context", value: "Wang Lab" },
                   { label: "Role", value: "Fixture + validation owner" },
-                  { label: "Next", value: "New fluid test" },
+                  { label: "Run", value: "100 positions / 6 min" },
                 ]}
               />
             </div>
@@ -389,13 +389,13 @@ function CurrentBuild() {
       <div className="grid gap-5 rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-black/20 md:p-6 lg:grid-cols-[1fr_0.85fr]">
         <div>
           <div className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-200">
-            Current Build
+            Earlier build snapshot
           </div>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl">
             Six-Axis Robot System
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-7 text-gray-100">
-            Parts are staged. First motion and repeatability testing are next.
+            Earlier build record: parts were staged; first motion and repeatability testing were planned.
           </p>
           <div className="mt-5">
             <TagList tags={["Robotics", "Motion System", "Assembly Pending"]} />
@@ -505,12 +505,18 @@ export default function ProjectsPage() {
             Selected Work
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-gray-200">
-            A quick view of the work. Open Nordson for the full case study.
+            Engineering projects, real prototypes and documented results. Open the case studies for design decisions, testing and lessons learned.
           </p>
         </header>
 
         {/* Removed three descriptive blocks: Proof first / Real constraints / Current work labeled */}
 
+        <section id="ex-vivo" className="mb-12 scroll-mt-24">
+          <Link href="/projects/ex-vivo" className="grid gap-6 overflow-hidden rounded-[2rem] border border-sky-300/30 bg-white/[0.045] p-5 transition hover:border-sky-300/60 md:p-7 lg:grid-cols-2 lg:items-center">
+            <div><p className="text-xs font-semibold uppercase tracking-widest text-sky-200">Latest project · MAE 191</p><h2 className="mt-3 text-4xl font-bold">Ex Vivo Muscle Testing Fixture</h2><p className="mt-4 leading-7 text-gray-200">Individual mechanical fixture design, statics, precision clamps, prototype iteration and manufacturing handoff.</p><div className="mt-5 grid grid-cols-2 gap-3"><MetricPill label="Design load" value="0.5 N"/><MetricPill label="Custom parts" value="6"/><MetricPill label="Specimen axis target" value="22 mm"/><MetricPill label="Drawings" value="6"/></div><p className="mt-5 text-sm font-semibold text-sky-200">Open full case study →</p></div>
+            <MediaFrame priority className="h-80 md:h-[420px]" media={{src:"/ex-vivo/assembly.jpg",alt:"Final ex vivo fixture CAD assembly",contain:true}}/>
+          </Link>
+        </section>
         <FeaturedProject />
         <CurrentBuild />
 

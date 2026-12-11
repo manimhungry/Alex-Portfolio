@@ -11,9 +11,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Pacheco | Mechanical Engineering Portfolio",
+  title: "Alex Pacheco Santiago | Mechanical Engineer",
   description:
-    "Mechanical design, CAD, prototyping, testing, and validation portfolio.",
+    "Hardware design, product development, robotics, manufacturing and experimental testing. Engineering portfolio of Alex Pacheco Santiago.",
 };
 
 export default function RootLayout({

@@ -37,14 +37,14 @@ type Section = {
 };
 
 const summaryStats: Metric[] = [
-  { label: "Status", value: "Active" },
+  { label: "Rate vs. manual", value: "25×" },
   { label: "Target", value: "5 µL" },
   { label: "Validation", value: "100 positions" },
-  { label: "Next", value: "New fluid test" },
+  { label: "Run time", value: "6 min / 100" },
 ];
 
 const projectMeta: Metric[] = [
-  { label: "Context", value: "Wang Lab / active" },
+  { label: "Context", value: "Wang Lab / research" },
   { label: "Role", value: "Fixture + validation owner" },
   { label: "Tools", value: "Nordson robot, CAD, FDM, scale data" },
 ];
@@ -64,7 +64,7 @@ const snapshots: Snapshot[] = [
   },
   {
     label: "Result",
-    text: "Moved from manual setup to a repeatable robot process.",
+    text: "100 positions in 6 minutes versus 20 in 30 minutes manually. Later fixture designs scaled to 170 and 240 positions.",
   },
 ];
 
@@ -143,7 +143,7 @@ const sections: Section[] = [
       "Robot reached the lab wall",
       "Final tray fit the setup",
     ],
-    metrics: [{ label: "Final tray", value: "178 slots" }],
+    metrics: [{ label: "Earlier tray revision", value: "178 slots" }],
   },
   {
     id: "shrinkage",
@@ -781,7 +781,7 @@ export default function NordsonProjectPage() {
 
           <header id="overview" className="mb-14 scroll-mt-28">
             <div className="inline-flex rounded-full border border-amber-300/30 bg-amber-400/[0.1] px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-amber-200 shadow-lg shadow-amber-950/20">
-              Featured Project / Active Lab Work
+              Research case study
             </div>
 
             <h1 className="mt-6 max-w-6xl text-5xl font-bold tracking-tight text-white md:text-6xl">

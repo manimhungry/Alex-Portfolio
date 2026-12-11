@@ -4,7 +4,7 @@ import Link from "next/link";
 const profileCards = [
   {
     label: "Currently",
-    text: "Mechanical Engineering at UC San Diego. Graduating December 2026.",
+    text: "Mechanical engineer from UC San Diego. Mechanical Engineering coursework completed December 2026.",
   },
   {
     label: "Best Fit",
@@ -18,8 +18,8 @@ const profileCards = [
 
 const whyMeCards = [
   {
-    label: "Competitive Follow-Through",
-    text: "When I set my mind on a problem, I keep working until the hardware gives a real answer.",
+    label: "Follow-through",
+    text: "I enjoy working through unfamiliar problems until the design and test results tell a clear story.",
   },
   {
     label: "High Standards",
@@ -42,11 +42,11 @@ const toolGroups = [
   },
   {
     label: "Build",
-    text: "FDM printing, waterjet, laser cutting, hand assembly",
+    text: "CNC machining, FDM printing, waterjet, laser cutting, hand assembly",
   },
   {
     label: "Validation",
-    text: "Mass measurement, fit checks, robot runs, hardware inspection",
+    text: "Hardware V&V, metrology, calibration, leak testing, fit checks",
   },
 ];
 
@@ -125,9 +125,7 @@ export default function AboutPage() {
               </p>
 
               <p className="mt-4 max-w-3xl text-base leading-7 text-gray-200">
-                I am competitive, detail-driven, and team-oriented. When I care
-                about a build, I can work on it obsessively, but I still want
-                the team on the same page while the work gets sharper.
+                I enjoy understanding how things work, questioning how they could be better, and turning ideas into physical hardware. I like working hard, having a laugh along the way, and learning from people who genuinely enjoy what they do.
               </p>
             </div>
 
@@ -168,6 +166,7 @@ export default function AboutPage() {
               </div>
             </div>
 
+            <p className="mt-8 text-base leading-7 text-gray-200">Outside of engineering, you'll find me playing guitar, listening to music, playing soccer or exploring somewhere new.</p>
             <div className="mt-8 border-t border-white/10 pt-6">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
                 Tools + Shop Work

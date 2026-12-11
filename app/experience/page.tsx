@@ -382,8 +382,9 @@ function SideMenu() {
         </Link>
 
         <div className="mt-4 px-3 text-xs font-semibold uppercase tracking-[0.16em] text-sky-200">
-          Leica
+          Experience
         </div>
+        <div className="mt-3 space-y-1 text-sm"><a className="block px-3 py-2 text-sky-200" href="#thomson">Thomson</a><a className="block px-3 py-2 text-sky-200" href="#wang">Wang Lab</a><a className="block px-3 py-2 text-sky-200" href="#leica">Leica</a><a className="block px-3 py-2 text-sky-200" href="#robotics">Triton Robotics</a></div>
 
         <nav className="mt-4 space-y-1 text-sm">
           <a
@@ -429,17 +430,30 @@ function SideMenu() {
   );
 }
 
+
+function ExperienceOverview() {
+  const roles = [
+    {id:"thomson", title:"Thomson Life Sciences", role:"Mechanical Engineering Intern", dates:"Jul 2026 – Present", items:["Developed a closure redesign program across seven flask sizes. 100 valid flask and cap cavity pairings passed inverted leak testing, with $216K in modeled annual savings potential.","Rebalanced selected flask lines from three operators to two at maintained throughput; secured pilot approval for a separate process projected to increase filter vial release capacity from 800 to 1,680 vials/hour.","Developed an engineering cost model for 56 products integrating BOMs, cycle times, labor and overhead."], note:"Projected capacity and savings are modeled, not realized production results."},
+    {id:"wang", title:"Wang Lab, UC San Diego", role:"Undergraduate Researcher, Robotics & Automation", dates:"Feb 2026 – Present", items:["Scaled a 10 position fixture prototype to 170 and 240 position trays.","Calibrated 5 µL dispensing targets and corrected camera-to-syringe offsets using machine vision.","Programmed 100 positions in 6 minutes, 25× the manual dispensing rate."], href:"/projects/nordson"},
+    {id:"leica", title:"Leica Biosystems (Danaher)", role:"Hardware Engineering Intern", dates:"Jun – Sep 2025", items:["Improved scanner hardware and BOM agreement from 25% to 95%.","Completed five verification and validation procedures and 15+ hardware builds and teardowns.","Developed SOLIDWORKS assemblies and GD&T drawings, supporting dimensional inspection and manufacturing."], href:"#cs2-cad-recovery"},
+    {id:"robotics", title:"Triton Robotics", role:"Mechanical Member", dates:"Jul 2024 – Jun 2026", items:["Converted a turret from 2:1 belt drive to 1:1 direct drive, reducing service time by 40%.","Designed and prototyped seven components integrating motor mounts, bearings, a slip ring and chassis interfaces."], href:"/projects#direct-drive-turret"},
+    {id:"uas", title:"Triton UAS", role:"Lead Mechanical Engineer", dates:"Sep – Dec 2024", items:["Led mechanical design, fabrication and integration of a V-tail UAV during a one-week build.","Documented shakedown-flight stability and integration issues to guide iteration."],href:"/projects#onboarding-aircraft"},
+  ];
+  return <section className="mb-16"><div className="mb-8"><Link href="/" className="text-sm font-semibold text-sky-200">← Home</Link><h1 className="mt-5 text-4xl font-bold md:text-5xl">Engineering experience</h1><p className="mt-4 text-lg text-slate-300">Hardware development, manufacturing, automation and verification.</p></div><div className="grid gap-4">{roles.map(role=><article key={role.id} id={role.id} className="scroll-mt-8 rounded-2xl border border-white/10 bg-white/[0.035] p-6"><p className="text-xs font-semibold uppercase tracking-widest text-sky-200">{role.dates}</p><h2 className="mt-2 text-2xl font-bold">{role.title}</h2><p className="mt-1 text-sm text-slate-300">{role.role}</p><ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-200">{role.items.map(item=><li key={item}>{item}</li>)}</ul>{role.note && <p className="mt-4 text-xs text-slate-400">{role.note}</p>}{role.href && <Link href={role.href} className="mt-4 inline-block text-sm font-semibold text-sky-200">Project details →</Link>}</article>)}</div></section>;
+}
+
 export default function ExperiencePage() {
   return (
-    <main className="min-h-screen bg-[linear-gradient(to_bottom,_#0b1020,_#172033_45%,_#080b12)] px-6 py-10 text-white md:px-10 md:py-14">
+    <main id="main" className="min-h-screen bg-[linear-gradient(to_bottom,_#0b1020,_#172033_45%,_#080b12)] px-6 py-10 text-white md:px-10 md:py-14">
       <div className="mx-auto grid max-w-[1520px] gap-8 xl:grid-cols-[240px_minmax(0,1fr)]">
         <SideMenu />
 
         <div className="min-w-0">
-          <header className="mb-14">
-            <h1 className="max-w-5xl text-4xl font-bold tracking-tight text-white md:text-5xl">
+          <ExperienceOverview />
+          <header className="mb-14 border-t border-white/10 pt-12">
+            <h2 className="max-w-5xl text-4xl font-bold tracking-tight text-white md:text-5xl">
               Leica Biosystems <span className="text-gray-300">(Danaher)</span>
-            </h1>
+            </h2>
 
             <p className="mt-5 max-w-3xl text-2xl font-semibold tracking-tight text-sky-200 md:text-3xl">
               Hardware Engineering Intern
