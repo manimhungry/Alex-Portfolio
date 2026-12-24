@@ -20,7 +20,7 @@ export const caseStudies: CaseStudyData[] = [
     "metrics": [
       [
         "25×",
-        "Speed vs. manual dispensing"
+        "Nominal position rate vs. manual benchmark"
       ],
       [
         "5 µL",
@@ -28,7 +28,7 @@ export const caseStudies: CaseStudyData[] = [
       ],
       [
         "100 / 6 min",
-        "Programmed positions / time"
+        "Programmed positions / routine time"
       ],
       [
         "240",
@@ -38,13 +38,13 @@ export const caseStudies: CaseStudyData[] = [
     "summaryTitle": "Dispensing and fixture development",
     "bullets": [
       "Designed fixtures, programmed indexed robot motion and corrected camera-to-syringe offsets with Nordson Find Mark.",
-      "Automated a routine previously performed manually at 20 positions per 30 minutes.",
+      "Programmed 100 positions in about six minutes versus a manual benchmark of 20 positions in 30 minutes. The 25× comparison is a nominal position-rate calculation, not a validated production throughput or yield result.",
       "Scaled the 10-slot fixture to 170- and 240-position designs with keyed mounts."
     ],
     "featured": {
       "title": "Automated 100-position run",
       "src": "/nordson-100-dispense.mp4",
-      "caption": "100-position routine with 50 sensors loaded.",
+      "caption": "Demonstration of the 100-position routine with 50 sensors loaded.",
       "kind": "video",
       "poster": "/setup.jpg"
     },
@@ -83,15 +83,15 @@ export const caseStudies: CaseStudyData[] = [
         "caption": "Keyed mounts prevent backward loading."
       },
       {
-        "title": "Attempt 1: visible failures",
+        "title": "Initial partial-tray test",
         "src": "/dispense-attempt-1-failures.png",
-        "caption": "Visible row failures in this partial-tray test motivated surface preparation and setup changes.",
+        "caption": "Initial observations informed surface preparation and setup changes.",
         "id": "testing"
       },
       {
-        "title": "Attempt 2: no visible failures",
+        "title": "Repeat partial-tray test",
         "src": "/dispense-attempt-2-success.png",
-        "caption": "After cleaning and adjusting Z-height at 52 kPa, this partial-tray test showed no visible row failures."
+        "caption": "After surface preparation and Z-height adjustment, no visible row failures were observed in this partial-tray test."
       },
       {
         "title": "Droplet formation",

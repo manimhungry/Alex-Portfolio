@@ -18,6 +18,7 @@ try {
      const width=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,viewport:window.innerWidth}));
      if(width.doc>width.viewport+2)errors.push(route+" horizontal overflow at "+viewport.width+": "+JSON.stringify(width));
      const links=await page.locator("a[href]").evaluateAll(items=>items.map(a=>a.getAttribute("href")).filter(Boolean));
+     assert.equal(links.filter(link=>/\\.(?:mp4|mov)(?:$|[?#])/i.test(link)).length,0,route+" no direct video links");
      for(const link of links){if(link.startsWith("/")&&!link.startsWith("//")&&!/\.(?:pdf|png|jpe?g|webp|svg|mp4|mov)$/i.test(link)){const [path]=link.split("#");if(!routes.includes(path))errors.push(route+" unknown route "+link);}}
      for(const image of await page.locator("main img").all()){
        const alt=await image.getAttribute("alt");
@@ -36,7 +37,7 @@ try {
  }
  for(const route of ["/experience","/experience/leica","/experience/thomson","/about"]){const response=await fetch(base+route);assert.equal(response.status,404,route+" removed");}
  const pdf=await fetch(base+"/Resume.pdf",{method:"HEAD"});assert.equal(pdf.status,200,"Resume");
- for(const name of ["baseplate","stem-holder","mounting-block","attachment-arm","sensor-bracket","force-adapter"]){const response=await fetch(base+"/ex-vivo/drawings/"+name+".pdf",{method:"HEAD"});assert.equal(response.status,200,name+" drawing");assert.match(response.headers.get("content-type")||"",/application\/pdf/i); }
+ for(const name of ["baseplate","stem-holder","mounting-block","attachment-arm","sensor-bracket","force-adapter"]){const response=await fetch(base+"/ex-vivo/drawings/"+name+".pdf",{method:"HEAD"});assert.equal(response.status,404,name+" drawing not public");}
  for(const src of videos){const response=await fetch(base+src,{method:"HEAD"});assert.equal(response.status,200,src+" HTTP status");assert.match(response.headers.get("content-type")||"",/video\/mp4|application\/octet-stream/i,src+" MIME");console.log("Video asset OK",src);}
  const page=await browser.newPage();
  for(const route of ["/projects/nordson","/projects/robotics/onboarding-aircraft","/projects/robotics/ball-retrieval-robot"]){
