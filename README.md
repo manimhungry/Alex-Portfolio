@@ -28,6 +28,5 @@ npm run build
 ## Project Structure
 
 - `app/page.tsx` - home page
-- `app/about/page.tsx` - about page
 - `app/projects/page.tsx` - engineering project case studies
 - `public/` - portfolio media assets
