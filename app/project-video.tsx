@@ -18,12 +18,11 @@ export default function ProjectVideo({src,label}:{src:string;label:string}){
   function retry(useBackup:boolean){setAlternate(useBackup);setFailed(false);setAttempt(a=>a+1);}
   return <div className="project-video">
     <div className="video-stage">
-      {failed ? <div className="video-error" role="status"><p className="font-bold">Video could not load</p><p className="mt-2 text-sm">Try the alternate source or open the original recording.</p><button type="button" className="button mt-4" onClick={()=>retry(!alternate)}>{alternate?"Retry site video":"Try alternate source"}</button></div> :
-      <video key={attempt} controls playsInline preload="none" poster={info?.poster} aria-label={label} onError={()=>setFailed(true)} className="h-full w-full object-contain">
+      {failed ? <div className="video-error" role="status"><p className="font-bold">Video could not load</p><p className="mt-2 text-sm">Try the alternate playback source.</p><button type="button" className="button mt-4" onClick={()=>retry(!alternate)}>{alternate?"Retry site video":"Try alternate source"}</button></div> :
+      <video key={attempt} controls controlsList="nodownload" playsInline preload="none" poster={info?.poster} aria-label={label} onError={()=>setFailed(true)} className="h-full w-full object-contain">
         <source src={alternate?backup:src} type="video/mp4"/>
-        Your browser does not support video playback. <a href={src}>Open the recording</a>.
+        Your browser does not support video playback.
       </video>}
     </div>
-    <div className="video-links"><span>{label}{info&&<span className="ml-2 text-xs text-slate-500">· {info.size}</span>}</span><div className="flex flex-wrap gap-x-4 gap-y-2"><a href={src} target="_blank" rel="noopener noreferrer" className="inline-link">Open MP4 ↗</a><a href={backup} target="_blank" rel="noopener noreferrer" className="inline-link">Original file ↗</a></div></div>
   </div>
 }
