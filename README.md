@@ -30,5 +30,4 @@ npm run build
 - `app/page.tsx` - home page
 - `app/about/page.tsx` - about page
 - `app/projects/page.tsx` - engineering project case studies
-- `app/experience/page.tsx` - Leica Biosystems experience page
 - `public/` - portfolio media assets

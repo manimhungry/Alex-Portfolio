@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const base=process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3000";
-const routes=["/","/projects","/projects/ex-vivo","/projects/nordson","/projects/robotics","/experience","/experience/leica","/experience/thomson","/projects/robotics/direct-drive-turret","/projects/robotics/onboarding-aircraft","/projects/robotics/ball-retrieval-robot","/about"];
+const routes=["/","/projects","/projects/ex-vivo","/projects/nordson","/projects/robotics","/projects/robotics/direct-drive-turret","/projects/robotics/onboarding-aircraft","/projects/robotics/ball-retrieval-robot","/about"];
 const videos=["/Test.mp4","/Action.mp4","/IMG_6773.mp4","/nordson-100-dispense.mp4"];
 for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break;}catch{}if(i===59)throw Error("Local server did not start");await new Promise(r=>setTimeout(r,1000));}
 const browser=await chromium.launch({headless:true});
@@ -34,6 +34,7 @@ try {
    }
    await page.close();
  }
+ for(const route of ["/experience","/experience/leica","/experience/thomson"]){const response=await fetch(base+route);assert.equal(response.status,404,route+" removed");}
  const pdf=await fetch(base+"/Resume.pdf",{method:"HEAD"});assert.equal(pdf.status,200,"Resume");
  for(const name of ["baseplate","stem-holder","mounting-block","attachment-arm","sensor-bracket","force-adapter"]){const response=await fetch(base+"/ex-vivo/drawings/"+name+".pdf",{method:"HEAD"});assert.equal(response.status,200,name+" drawing");assert.match(response.headers.get("content-type")||"",/application\/pdf/i); }
  for(const src of videos){const response=await fetch(base+src,{method:"HEAD"});assert.equal(response.status,200,src+" HTTP status");assert.match(response.headers.get("content-type")||"",/video\/mp4|application\/octet-stream/i,src+" MIME");console.log("Video asset OK",src);}
